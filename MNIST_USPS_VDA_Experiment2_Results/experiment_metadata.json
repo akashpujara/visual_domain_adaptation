@@ -1,0 +1,83 @@
+{
+  "project": "MNIST to USPS Unsupervised Visual Domain Adaptation",
+  "experiment": "Experiment 2 - 8 configurations x 3 seeds",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 10,
+  "batch_size": 128,
+  "img_size": 28,
+  "feature_dim": 128,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "domain_weight": 1.0,
+  "mmd_weight": 1.0,
+  "pseudo_label_weight": 0.5,
+  "pseudo_label_threshold": 0.9,
+  "pseudo_label_warmup_epochs": 2,
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "mixed_precision": true,
+  "checkpoint_policy": "final epoch; fixed before evaluation",
+  "target_test_policy": "not loaded until all 24 training runs completed",
+  "experiments": [
+    {
+      "name": "00_source_only",
+      "display_name": "Source-only",
+      "dann": false,
+      "mmd": false,
+      "pseudo_labeling": false
+    },
+    {
+      "name": "01_dann_only",
+      "display_name": "DANN",
+      "dann": true,
+      "mmd": false,
+      "pseudo_labeling": false
+    },
+    {
+      "name": "02_mmd_only",
+      "display_name": "MMD",
+      "dann": false,
+      "mmd": true,
+      "pseudo_labeling": false
+    },
+    {
+      "name": "03_pl_only",
+      "display_name": "Pseudo-labeling",
+      "dann": false,
+      "mmd": false,
+      "pseudo_labeling": true
+    },
+    {
+      "name": "04_dann_mmd",
+      "display_name": "DANN + MMD",
+      "dann": true,
+      "mmd": true,
+      "pseudo_labeling": false
+    },
+    {
+      "name": "05_dann_pl",
+      "display_name": "DANN + PL",
+      "dann": true,
+      "mmd": false,
+      "pseudo_labeling": true
+    },
+    {
+      "name": "06_mmd_pl",
+      "display_name": "MMD + PL",
+      "dann": false,
+      "mmd": true,
+      "pseudo_labeling": true
+    },
+    {
+      "name": "07_all_three",
+      "display_name": "DANN + MMD + PL",
+      "dann": true,
+      "mmd": true,
+      "pseudo_labeling": true
+    }
+  ]
+}
